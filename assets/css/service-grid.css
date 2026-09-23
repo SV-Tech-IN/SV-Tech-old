@@ -1,0 +1,299 @@
+/*==========================================================
+                    OUR SERVICES
+==========================================================*/
+
+.services-grid-section{
+
+    position:relative;
+
+    padding:120px 0;
+
+    background:#F8FAFC;
+
+    overflow:hidden;
+
+}
+
+.services-grid-section::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:500px;
+
+    height:500px;
+
+    top:-200px;
+
+    right:-200px;
+
+    border-radius:50%;
+
+    background:rgba(29,78,216,.05);
+
+    filter:blur(100px);
+
+}
+
+.services-grid-section::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:450px;
+
+    height:450px;
+
+    bottom:-180px;
+
+    left:-180px;
+
+    border-radius:50%;
+
+    background:rgba(0,194,255,.06);
+
+    filter:blur(100px);
+
+}
+
+.services-grid{
+
+    position:relative;
+
+    z-index:2;
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:35px;
+
+    margin-top:70px;
+
+}
+
+.service-card{
+
+    position:relative;
+
+    padding:40px 35px;
+
+    background:#FFFFFF;
+
+    border-radius:28px;
+
+    overflow:hidden;
+
+    border:1px solid #E2E8F0;
+
+    transition:.4s ease;
+
+    box-shadow:
+
+    0 15px 35px rgba(15,23,42,.06);
+
+}
+
+.service-card:hover{
+
+    transform:translateY(-12px);
+
+    border-color:#38BDF8;
+
+    box-shadow:
+
+    0 30px 60px rgba(29,78,216,.12);
+
+}
+
+.service-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:0;
+
+    width:0;
+
+    height:5px;
+
+    background:linear-gradient(
+
+        90deg,
+
+        #1D4ED8,
+
+        #00C2FF
+
+    );
+
+    transition:.4s;
+
+}
+
+.service-card:hover::before{
+
+    width:100%;
+
+}
+
+.service-icon{
+
+    width:82px;
+
+    height:82px;
+
+    border-radius:22px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:linear-gradient(
+
+        135deg,
+
+        #1D4ED8,
+
+        #00C2FF
+
+    );
+
+    color:#ffffff;
+
+    font-size:2rem;
+
+    margin-bottom:28px;
+
+    transition:.45s;
+
+}
+
+.service-card:hover .service-icon{
+
+    transform:rotateY(180deg) scale(1.08);
+
+}
+
+.service-card h3{
+
+    font-size:1.55rem;
+
+    color:#0B132B;
+
+    margin-bottom:18px;
+
+}
+
+.service-card p{
+
+    color:#64748B;
+
+    line-height:1.8;
+
+    margin-bottom:30px;
+
+}
+
+.service-btn{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    color:#1D4ED8;
+
+    text-decoration:none;
+
+    font-weight:700;
+
+    transition:.35s;
+
+}
+
+.service-btn i{
+
+    transition:.35s;
+
+}
+
+.service-btn:hover{
+
+    color:#00C2FF;
+
+}
+
+.service-btn:hover i{
+
+    transform:translateX(8px);
+
+}
+
+.service-card::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:220px;
+
+    height:220px;
+
+    border-radius:50%;
+
+    right:-120px;
+
+    top:-120px;
+
+    background:rgba(0,194,255,.05);
+
+    transition:.45s;
+
+}
+
+.service-card:hover::after{
+
+    transform:scale(1.4);
+
+}
+
+@media(max-width:1200px){
+
+    .services-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .services-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .services-grid-section{
+
+        padding:80px 0;
+
+    }
+
+    .service-card{
+
+        padding:30px;
+
+    }
+
+}

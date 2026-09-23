@@ -1,0 +1,362 @@
+/*==========================================================
+VS TECH CCTV SOLUTIONS
+UI COMPONENTS
+Version 1.0
+==========================================================*/
+
+
+/*==========================================================
+SECTION BADGE
+==========================================================*/
+
+.section-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:10px 22px;
+    background:rgba(29,78,216,.08);
+    border:1px solid rgba(29,78,216,.18);
+    color:var(--primary-800);
+    border-radius:50px;
+    font-size:14px;
+    font-weight:600;
+    letter-spacing:.5px;
+    margin-bottom:20px;
+}
+
+.section-badge i{
+    color:var(--primary-700);
+}
+
+
+/*==========================================================
+SECTION TITLE
+==========================================================*/
+
+.section-title{
+
+    font-family:var(--heading-font);
+
+    font-size:clamp(36px,5vw,56px);
+
+    font-weight:700;
+
+    color:var(--gray-900);
+
+    margin-bottom:20px;
+
+    line-height:1.2;
+
+}
+
+.section-title span{
+
+    color:var(--primary-800);
+
+}
+
+.section-description{
+
+    max-width:700px;
+
+    color:var(--gray-500);
+
+    font-size:18px;
+
+    line-height:1.8;
+
+}
+
+
+/*==========================================================
+PRIMARY BUTTON
+==========================================================*/
+
+.btn-primary-custom{
+
+    position:relative;
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:10px;
+
+    overflow:hidden;
+
+    padding:16px 34px;
+
+    border-radius:14px;
+
+    background:linear-gradient(135deg,#1D4ED8,#00C2FF);
+
+    color:#fff;
+
+    font-weight:600;
+
+    transition:.35s;
+
+    box-shadow:0 15px 35px rgba(29,78,216,.25);
+
+}
+
+.btn-primary-custom:hover{
+
+    transform:translateY(-5px);
+
+    color:#fff;
+
+    box-shadow:0 20px 45px rgba(0,194,255,.4);
+
+}
+
+
+/*==========================================================
+OUTLINE BUTTON
+==========================================================*/
+
+.btn-outline-custom{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:10px;
+
+    padding:16px 34px;
+
+    border-radius:14px;
+
+    border:2px solid var(--primary-800);
+
+    color:var(--primary-800);
+
+    font-weight:600;
+
+    transition:.35s;
+
+}
+
+.btn-outline-custom:hover{
+
+    background:var(--primary-800);
+
+    color:#fff;
+
+}
+
+
+/*==========================================================
+GLASS CARD
+==========================================================*/
+
+.glass-card{
+
+    position:relative;
+
+    background:rgba(255,255,255,.72);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.3);
+
+    border-radius:24px;
+
+    padding:35px;
+
+    transition:.35s;
+
+    overflow:hidden;
+
+}
+
+.glass-card:hover{
+
+    transform:translateY(-12px);
+
+    box-shadow:0 25px 60px rgba(29,78,216,.18);
+
+}
+
+
+/*==========================================================
+SERVICE CARD
+==========================================================*/
+
+.service-card{
+
+    background:#fff;
+
+    border-radius:22px;
+
+    padding:35px;
+
+    transition:.35s;
+
+    border:1px solid #eef2f7;
+
+}
+
+.service-card:hover{
+
+    transform:translateY(-10px);
+
+    border-color:var(--primary-700);
+
+    box-shadow:0 20px 50px rgba(0,0,0,.08);
+
+}
+
+.service-card .icon{
+
+    width:75px;
+
+    height:75px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:18px;
+
+    background:linear-gradient(135deg,#1D4ED8,#00C2FF);
+
+    color:white;
+
+    font-size:32px;
+
+    margin-bottom:25px;
+
+}
+
+
+/*==========================================================
+ICON BOX
+==========================================================*/
+
+.icon-box{
+
+    width:60px;
+
+    height:60px;
+
+    border-radius:16px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:rgba(29,78,216,.08);
+
+    color:var(--primary-800);
+
+    font-size:26px;
+
+}
+
+
+/*==========================================================
+IMAGE BOX
+==========================================================*/
+
+.image-box{
+
+    overflow:hidden;
+
+    border-radius:24px;
+
+}
+
+.image-box img{
+
+    transition:.6s;
+
+}
+
+.image-box:hover img{
+
+    transform:scale(1.08);
+
+}
+
+
+/*==========================================================
+CUSTOM INPUT
+==========================================================*/
+
+.form-control{
+
+    border-radius:14px;
+
+    padding:15px 18px;
+
+    border:1px solid #d7e1ef;
+
+    transition:.3s;
+
+    box-shadow:none;
+
+}
+
+.form-control:focus{
+
+    border-color:#1D4ED8;
+
+    box-shadow:0 0 0 4px rgba(29,78,216,.12);
+
+}
+
+
+/*==========================================================
+SECTION SPACING
+==========================================================*/
+
+.section-padding{
+
+    padding:110px 0;
+
+}
+
+
+/*==========================================================
+TEXT UTILITIES
+==========================================================*/
+
+.text-gradient {
+    background: linear-gradient(135deg, #1D4ED8, #00C2FF);
+
+    /* Standard property */
+    background-clip: text;
+
+    /* Safari & Chrome */
+    -webkit-background-clip: text;
+
+    /* Make text transparent */
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+
+.shadow-blue{
+
+    box-shadow:0 15px 35px rgba(29,78,216,.25);
+
+}
+
+.rounded-24{
+
+    border-radius:24px;
+
+}
+
+
+/*==========================================================
+END
+==========================================================*/
