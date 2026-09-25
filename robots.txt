@@ -1,0 +1,17 @@
+# ==================================================
+# VS Tech CCTV Solutions
+# robots.txt
+# https://www.vstechcctvsolutions.com
+# ==================================================
+
+User-agent: *
+
+# Allow all pages
+Allow: /
+
+# Block system folders (if any)
+Disallow: /assets/private/
+Disallow: /cgi-bin/
+
+# Sitemap
+Sitemap: https://www.vstechcctvsolutions.com/sitemap.xml
