@@ -34,7 +34,7 @@ function sendToWhatsApp() {
 💬 Message:
 ${message}`;
 
-    const whatsappNumber = "919876543210"; // Replace with your WhatsApp number
+    const whatsappNumber = "917995772174"; // Replace with your WhatsApp number
 
     const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
 

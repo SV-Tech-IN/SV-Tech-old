@@ -416,3 +416,291 @@ textarea.form-control{
     border-radius:18px;
 
 }
+
+/*==================================================
+                BUSINESS HOURS
+==================================================*/
+
+.business-hours{
+
+    padding:100px 0;
+
+    background:#F8FAFC;
+
+}
+
+.hours-wrapper{
+
+    max-width:900px;
+
+    margin:60px auto 0;
+
+}
+
+.hours-card{
+
+    background:#FFFFFF;
+
+    border-radius:24px;
+
+    padding:20px 40px;
+
+    border:1px solid #E2E8F0;
+
+    box-shadow:0 15px 40px rgba(15,23,42,.08);
+
+}
+
+.hours-row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:22px 0;
+
+    border-bottom:1px solid #E2E8F0;
+
+}
+
+.hours-row:last-child{
+
+    border-bottom:none;
+
+}
+
+.hours-row span{
+
+    color:#64748B;
+
+    font-weight:500;
+
+    font-size:17px;
+
+}
+
+.hours-row strong{
+
+    color:#0B132B;
+
+    font-size:17px;
+
+}
+
+.hours-row.emergency strong{
+
+    color:#1D4ED8;
+
+}
+
+@media(max-width:768px){
+
+    .hours-card{
+
+        padding:25px;
+
+    }
+
+    .hours-row{
+
+        flex-direction:column;
+
+        gap:10px;
+
+        text-align:center;
+
+    }
+
+}
+
+/*==================================================
+                WHY CONTACT
+==================================================*/
+
+.why-contact{
+
+    padding:100px 0;
+
+    background:#FFFFFF;
+
+}
+
+.why-contact-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:30px;
+
+    margin-top:60px;
+
+}
+
+.why-contact-card{
+
+    background:#F8FAFC;
+
+    border:1px solid #E2E8F0;
+
+    border-radius:22px;
+
+    padding:35px 25px;
+
+    text-align:center;
+
+    transition:.35s;
+
+}
+
+.why-contact-card:hover{
+
+    transform:translateY(-10px);
+
+    border-color:#00C2FF;
+
+    box-shadow:0 20px 40px rgba(29,78,216,.12);
+
+}
+
+.why-icon{
+
+    width:80px;
+
+    height:80px;
+
+    margin:0 auto 25px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:linear-gradient(135deg,#1D4ED8,#00C2FF);
+
+}
+
+.why-icon i{
+
+    color:#FFFFFF;
+
+    font-size:32px;
+
+}
+
+.why-contact-card h3{
+
+    color:#0B132B;
+
+    margin-bottom:15px;
+
+}
+
+.why-contact-card p{
+
+    color:#64748B;
+
+    line-height:1.8;
+
+}
+
+@media(max-width:992px){
+
+    .why-contact-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .why-contact-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+/*==================================================
+                    CONTACT FAQ
+==================================================*/
+
+.contact-faq{
+
+    padding:100px 0;
+
+    background:#F8FAFC;
+
+}
+
+.faq-wrapper{
+
+    max-width:900px;
+
+    margin:60px auto 0;
+
+}
+
+.accordion-item{
+
+    border:none;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    margin-bottom:20px;
+
+    box-shadow:0 10px 30px rgba(15,23,42,.08);
+
+}
+
+.accordion-button{
+
+    padding:22px 28px;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    color:#0B132B;
+
+    background:#FFFFFF;
+
+    box-shadow:none;
+
+}
+
+.accordion-button:not(.collapsed){
+
+    background:linear-gradient(90deg,#1D4ED8,#00C2FF);
+
+    color:#FFFFFF;
+
+}
+
+.accordion-button:focus{
+
+    box-shadow:none;
+
+}
+
+.accordion-body{
+
+    padding:25px 30px;
+
+    color:#64748B;
+
+    line-height:1.8;
+
+    background:#FFFFFF;
+
+}
