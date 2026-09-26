@@ -1,123 +1,99 @@
-/*==========================================================
-        CATEGORY NAVIGATION
-==========================================================*/
+const galleryItems = document.querySelectorAll(".gallery-item img");
 
-const categoryCards = document.querySelectorAll(".category-card");
+const lightbox = document.getElementById("galleryLightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+const lightboxTitle = document.getElementById("lightboxTitle");
+const lightboxCategory = document.getElementById("lightboxCategory");
+const currentImage = document.getElementById("currentImage");
+const totalImages = document.getElementById("totalImages");
 
-categoryCards.forEach(card=>{
+const prevBtn = document.querySelector(".prev");
+const nextBtn = document.querySelector(".next");
+const closeBtn = document.querySelector(".lightbox-close");
 
-    card.addEventListener("click",()=>{
+let currentIndex = 0;
 
-        const target = card.dataset.target;
+// Don't execute if the lightbox HTML is missing
+if (
+    !lightbox ||
+    !lightboxImage ||
+    !lightboxTitle ||
+    !lightboxCategory ||
+    !currentImage ||
+    !totalImages ||
+    !prevBtn ||
+    !nextBtn ||
+    !closeBtn
+) {
+    console.warn("Gallery Lightbox HTML not found.");
+} else {
 
-        document.getElementById(target).scrollIntoView({
+    totalImages.textContent = galleryItems.length;
 
-            behavior:"smooth",
+    function showImage(index) {
 
-            block:"start"
+        const img = galleryItems[index];
+
+        lightboxImage.src = img.src;
+        lightboxTitle.textContent = img.dataset.title || img.alt;
+        lightboxCategory.textContent = img.dataset.category || "";
+        currentImage.textContent = index + 1;
+    }
+
+    galleryItems.forEach((img, index) => {
+
+        img.addEventListener("click", () => {
+
+            currentIndex = index;
+
+            showImage(currentIndex);
+
+            lightbox.classList.add("active");
 
         });
 
     });
 
-});
+    nextBtn.onclick = () => {
 
-/*==========================================================
-                PREMIUM LIGHTBOX
-==========================================================*/
-
-const galleryItems = document.querySelectorAll(".gallery-item img");
-
-const lightbox = document.getElementById("galleryLightbox");
-
-const lightboxImage = document.getElementById("lightboxImage");
-
-const lightboxTitle = document.getElementById("lightboxTitle");
-
-const lightboxCategory = document.getElementById("lightboxCategory");
-
-const currentImage = document.getElementById("currentImage");
-
-const totalImages = document.getElementById("totalImages");
-
-const prevBtn = document.querySelector(".prev");
-
-const nextBtn = document.querySelector(".next");
-
-const closeBtn = document.querySelector(".lightbox-close");
-
-let currentIndex = 0;
-
-totalImages.textContent = galleryItems.length;
-
-function showImage(index){
-
-    const img = galleryItems[index];
-
-    lightboxImage.src = img.src;
-
-    lightboxTitle.textContent = img.dataset.title || img.alt;
-
-    lightboxCategory.textContent = img.dataset.category || "";
-
-    currentImage.textContent = index + 1;
-
-}
-
-galleryItems.forEach((img,index)=>{
-
-    img.addEventListener("click",()=>{
-
-        currentIndex=index;
+        currentIndex = (currentIndex + 1) % galleryItems.length;
 
         showImage(currentIndex);
 
-        lightbox.classList.add("active");
+    };
 
-    });
+    prevBtn.onclick = () => {
 
-});
+        currentIndex = (currentIndex - 1 + galleryItems.length) % galleryItems.length;
 
-nextBtn.onclick=()=>{
+        showImage(currentIndex);
 
-    currentIndex=(currentIndex+1)%galleryItems.length;
+    };
 
-    showImage(currentIndex);
-
-};
-
-prevBtn.onclick=()=>{
-
-    currentIndex=(currentIndex-1+galleryItems.length)%galleryItems.length;
-
-    showImage(currentIndex);
-
-};
-
-closeBtn.onclick=()=>{
-
-    lightbox.classList.remove("active");
-
-};
-
-lightbox.addEventListener("click",(e)=>{
-
-    if(e.target.classList.contains("lightbox-overlay")){
+    closeBtn.onclick = () => {
 
         lightbox.classList.remove("active");
 
-    }
+    };
 
-});
+    lightbox.addEventListener("click", (e) => {
 
-document.addEventListener("keydown",(e)=>{
+        if (e.target.classList.contains("lightbox-overlay")) {
 
-    if(!lightbox.classList.contains("active")) return;
+            lightbox.classList.remove("active");
 
-    if(e.key==="Escape") closeBtn.click();
+        }
 
-    if(e.key==="ArrowRight") nextBtn.click();
+    });
 
-    if(e.key==="ArrowLeft") prevBtn.click();
+    document.addEventListener("keydown", (e) => {
 
-});
+        if (!lightbox.classList.contains("active")) return;
+
+        if (e.key === "Escape") closeBtn.click();
+        if (e.key === "ArrowRight") nextBtn.click();
+        if (e.key === "ArrowLeft") prevBtn.click();
+
+    });
+
+}

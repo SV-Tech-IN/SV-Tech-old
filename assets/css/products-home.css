@@ -3,112 +3,69 @@
 =========================================================*/
 
 .products-section{
-
     position:relative;
-
     padding:120px 0;
-
-    background:
-    linear-gradient(
+    overflow:hidden;
+    background:linear-gradient(
         180deg,
         #FFFFFF 0%,
         #F8FAFC 100%
     );
-
-    overflow:hidden;
-
 }
 
 /*=========================================================
-                    BACKGROUND GLOW
+                    BACKGROUND EFFECTS
 =========================================================*/
 
 .products-section::before{
-
     content:"";
-
     position:absolute;
-
-    width:550px;
-
-    height:550px;
-
+    width:600px;
+    height:600px;
+    top:-250px;
+    left:-250px;
     border-radius:50%;
-
     background:
     radial-gradient(circle,
     rgba(29,78,216,.08),
     transparent 70%);
-
-    top:-220px;
-
-    left:-220px;
-
     pointer-events:none;
-
 }
 
 .products-section::after{
-
     content:"";
-
     position:absolute;
-
-    width:450px;
-
-    height:450px;
-
+    width:500px;
+    height:500px;
+    right:-180px;
+    bottom:-180px;
     border-radius:50%;
-
     background:
     radial-gradient(circle,
     rgba(0,194,255,.10),
     transparent 70%);
-
-    right:-180px;
-
-    bottom:-180px;
-
     pointer-events:none;
-
 }
-
-/*=========================================================
-                    CONTAINER
-=========================================================*/
 
 .products-section .container{
-
     position:relative;
-
     z-index:2;
-
 }
 
 /*=========================================================
-                    HEADER
+                    SECTION HEADER
 =========================================================*/
 
 .products-header{
-
-    text-align:center;
-
-    max-width:760px;
-
+    max-width:780px;
     margin:0 auto 80px;
-
+    text-align:center;
 }
-
-/*=========================================================
-                    BADGE
-=========================================================*/
 
 .products-badge{
 
     display:inline-flex;
-
     align-items:center;
-
     gap:10px;
 
     padding:10px 22px;
@@ -133,43 +90,35 @@
 
 }
 
-/*=========================================================
-                    TITLE
-=========================================================*/
-
 .products-title{
 
     font-size:3rem;
 
     font-weight:800;
 
-    color:#0B132B;
-
     line-height:1.2;
+
+    color:#0B132B;
 
     margin-bottom:18px;
 
 }
 
 .products-title span{
-    background: linear-gradient(
+
+    background:linear-gradient(
         90deg,
         #1D4ED8,
         #00C2FF
     );
 
-    /* Standard */
-    background-clip: text;
-    color: transparent;
+    background-clip:text;
+    -webkit-background-clip:text;
 
-    /* WebKit */
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color:transparent;
+    -webkit-text-fill-color:transparent;
+
 }
-
-/*=========================================================
-                    DESCRIPTION
-=========================================================*/
 
 .products-description{
 
@@ -185,7 +134,6 @@
 
 }
 
-
 /*=========================================================
                     PRODUCTS GRID
 =========================================================*/
@@ -194,9 +142,12 @@
 
     display:grid;
 
-    grid-template-columns:repeat(3,1fr);
+    grid-template-columns:
+    repeat(3,minmax(320px,1fr));
 
-    gap:35px;
+    gap:32px;
+
+    align-items:stretch;
 
 }
 
@@ -212,18 +163,23 @@
 
     flex-direction:column;
 
-    background:#FFFFFF;
-
-    border:1px solid rgba(226,232,240,.9);
-
-    border-radius:28px;
+    height:100%;
 
     overflow:hidden;
 
-    transition:all .45s ease;
+    background:#FFFFFF;
+
+    border:1px solid #E2E8F0;
+
+    border-radius:24px;
 
     box-shadow:
-        0 18px 45px rgba(15,23,42,.06);
+    0 12px 30px rgba(15,23,42,.08);
+
+    transition:
+    transform .4s ease,
+    box-shadow .4s ease,
+    border-color .4s ease;
 
 }
 
@@ -233,9 +189,9 @@
 
     position:absolute;
 
-    left:0;
-
     top:0;
+
+    left:0;
 
     width:100%;
 
@@ -255,30 +211,66 @@
 
 }
 
+.product-card::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:220px;
+
+    height:220px;
+
+    border-radius:50%;
+
+    right:-100px;
+
+    bottom:-100px;
+
+    background:
+    radial-gradient(circle,
+    rgba(0,194,255,.15),
+    transparent 70%);
+
+    opacity:0;
+
+    transition:.5s;
+
+}
+
+.product-card:hover{
+
+    transform:translateY(-10px);
+
+    border-color:#00C2FF;
+
+    box-shadow:
+
+    0 25px 55px rgba(29,78,216,.15),
+
+    0 10px 25px rgba(0,194,255,.08);
+
+}
+
 .product-card:hover::before{
 
     transform:scaleX(1);
 
 }
 
-.product-card:hover{
+.product-card:hover::after{
 
-    transform:translateY(-12px);
-
-    border-color:#00C2FF;
-
-    box-shadow:
-        0 35px 70px rgba(29,78,216,.18);
+    opacity:1;
 
 }
 
 /*=========================================================
-                    IMAGE AREA
+                    PRODUCT IMAGE
 =========================================================*/
 
 .product-image{
 
-    height:260px;
+    position:relative;
 
     display:flex;
 
@@ -286,31 +278,13 @@
 
     align-items:center;
 
-    padding:25px;
+    height:260px;
+
+    padding:30px;
 
     background:#F8FAFC;
 
     overflow:hidden;
-
-}
-
-.product-image img{
-
-    max-width:100%;
-
-    max-height:200px;
-
-    object-fit:contain;
-
-    display:block;
-
-    transition:.5s;
-
-}
-
-.product-card:hover .product-image img{
-
-    transform:scale(1.08);
 
 }
 
@@ -327,11 +301,8 @@
     border-radius:50%;
 
     background:
-
     radial-gradient(circle,
-
-    rgba(0,194,255,.15),
-
+    rgba(0,194,255,.12),
     transparent 70%);
 
 }
@@ -340,26 +311,26 @@
 
     position:relative;
 
-    width:78%;
+    width:72%;
 
-    transition:.5s ease;
+    max-height:190px;
+
+    object-fit:contain;
 
     z-index:2;
+
+    transition:all .45s ease;
 
 }
 
 .product-card:hover .product-image img{
 
-    transform:
-
-        scale(1.08)
-
-        rotate(-2deg);
+    transform:scale(1.08);
 
 }
 
 /*=========================================================
-                    CONTENT
+                    PRODUCT CONTENT
 =========================================================*/
 
 .product-content{
@@ -370,9 +341,51 @@
 
     flex:1;
 
-    padding:30px;
+    padding:28px;
 
 }
+
+/*=========================================================
+                    CATEGORY BADGE
+=========================================================*/
+
+.product-category{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    width:max-content;
+
+    padding:7px 16px;
+
+    margin-bottom:18px;
+
+    border-radius:50px;
+
+    background:#EFF6FF;
+
+    color:#1D4ED8;
+
+    font-size:.82rem;
+
+    font-weight:700;
+
+    transition:.35s ease;
+
+}
+
+.product-card:hover .product-category{
+
+    background:#1D4ED8;
+
+    color:#FFFFFF;
+
+}
+
+/*=========================================================
+                    PRODUCT TITLE
+=========================================================*/
 
 .product-content h3{
 
@@ -384,7 +397,7 @@
 
     margin-bottom:15px;
 
-    transition:.3s;
+    transition:.35s ease;
 
 }
 
@@ -394,13 +407,21 @@
 
 }
 
+/*=========================================================
+                    PRODUCT DESCRIPTION
+=========================================================*/
+
 .product-content p{
+
+    flex:1;
 
     color:#64748B;
 
     line-height:1.8;
 
-    margin-bottom:30px;
+    margin-bottom:28px;
+
+    font-size:1rem;
 
 }
 
@@ -414,7 +435,9 @@
 
     align-items:center;
 
-    gap:12px;
+    gap:10px;
+
+    width:max-content;
 
     margin-top:auto;
 
@@ -449,42 +472,326 @@
 }
 
 /*=========================================================
-                    CARD GLOW
+                    IMAGE SHINE EFFECT
 =========================================================*/
 
-.product-card::after{
+.product-image::after{
 
     content:"";
 
     position:absolute;
 
-    width:180px;
+    top:-120%;
 
-    height:180px;
+    left:-60%;
+
+    width:50%;
+
+    height:300%;
+
+    background:
+
+    linear-gradient(
+
+        120deg,
+
+        transparent,
+
+        rgba(255,255,255,.6),
+
+        transparent
+
+    );
+
+    transform:rotate(25deg);
+
+    transition:.7s ease;
+
+}
+
+.product-card:hover .product-image::after{
+
+    left:130%;
+
+}
+
+/*=========================================================
+                    CARD TRANSITION
+=========================================================*/
+
+.product-card,
+.product-image,
+.product-content,
+.product-btn,
+.product-category{
+
+    transition:all .35s ease;
+
+}
+
+
+/*=========================================================
+                    PRODUCT IMAGE
+=========================================================*/
+
+.product-image{
+
+    position:relative;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    height:260px;
+
+    padding:30px;
+
+    background:#F8FAFC;
+
+    overflow:hidden;
+
+}
+
+.product-image::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:240px;
+
+    height:240px;
 
     border-radius:50%;
 
     background:
-
     radial-gradient(circle,
-
-    rgba(0,194,255,.15),
-
+    rgba(0,194,255,.12),
     transparent 70%);
-
-    right:-90px;
-
-    bottom:-90px;
-
-    opacity:0;
-
-    transition:.5s;
 
 }
 
-.product-card:hover::after{
+.product-image img{
 
-    opacity:1;
+    position:relative;
+
+    width:72%;
+
+    max-height:190px;
+
+    object-fit:contain;
+
+    z-index:2;
+
+    transition:all .45s ease;
+
+}
+
+.product-card:hover .product-image img{
+
+    transform:scale(1.08);
+
+}
+
+/*=========================================================
+                    PRODUCT CONTENT
+=========================================================*/
+
+.product-content{
+
+    display:flex;
+
+    flex-direction:column;
+
+    flex:1;
+
+    padding:28px;
+
+}
+
+/*=========================================================
+                    CATEGORY BADGE
+=========================================================*/
+
+.product-category{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    width:max-content;
+
+    padding:7px 16px;
+
+    margin-bottom:18px;
+
+    border-radius:50px;
+
+    background:#EFF6FF;
+
+    color:#1D4ED8;
+
+    font-size:.82rem;
+
+    font-weight:700;
+
+    transition:.35s ease;
+
+}
+
+.product-card:hover .product-category{
+
+    background:#1D4ED8;
+
+    color:#FFFFFF;
+
+}
+
+/*=========================================================
+                    PRODUCT TITLE
+=========================================================*/
+
+.product-content h3{
+
+    font-size:1.45rem;
+
+    font-weight:700;
+
+    color:#0B132B;
+
+    margin-bottom:15px;
+
+    transition:.35s ease;
+
+}
+
+.product-card:hover h3{
+
+    color:#1D4ED8;
+
+}
+
+/*=========================================================
+                    PRODUCT DESCRIPTION
+=========================================================*/
+
+.product-content p{
+
+    flex:1;
+
+    color:#64748B;
+
+    line-height:1.8;
+
+    margin-bottom:28px;
+
+    font-size:1rem;
+
+}
+
+/*=========================================================
+                    PRODUCT BUTTON
+=========================================================*/
+
+.product-btn{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    width:max-content;
+
+    margin-top:auto;
+
+    font-size:1rem;
+
+    font-weight:700;
+
+    color:#1D4ED8;
+
+    text-decoration:none;
+
+    transition:.35s ease;
+
+}
+
+.product-btn i{
+
+    transition:.35s ease;
+
+}
+
+.product-card:hover .product-btn{
+
+    color:#00C2FF;
+
+}
+
+.product-card:hover .product-btn i{
+
+    transform:translateX(8px);
+
+}
+
+/*=========================================================
+                    IMAGE SHINE EFFECT
+=========================================================*/
+
+.product-image::after{
+
+    content:"";
+
+    position:absolute;
+
+    top:-120%;
+
+    left:-60%;
+
+    width:50%;
+
+    height:300%;
+
+    background:
+
+    linear-gradient(
+
+        120deg,
+
+        transparent,
+
+        rgba(255,255,255,.6),
+
+        transparent
+
+    );
+
+    transform:rotate(25deg);
+
+    transition:.7s ease;
+
+}
+
+.product-card:hover .product-image::after{
+
+    left:130%;
+
+}
+
+/*=========================================================
+                    CARD TRANSITION
+=========================================================*/
+
+.product-card,
+.product-image,
+.product-content,
+.product-btn,
+.product-category{
+
+    transition:all .35s ease;
 
 }
 
@@ -506,17 +813,36 @@
 
     align-items:center;
 
-    gap:14px;
+    justify-content:center;
 
-    padding:18px 36px;
+    gap:12px;
+
+    padding:18px 38px;
 
     border-radius:50px;
 
+    font-size:1rem;
+
+    font-weight:700;
+
+    text-decoration:none;
+
+    transition:all .35s ease;
+
 }
 
-.products-button i{
+.products-button .btn-primary-custom i{
 
-    transition:.35s ease;
+    transition:transform .35s ease;
+
+}
+
+.products-button .btn-primary-custom:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+    0 15px 35px rgba(29,78,216,.25);
 
 }
 
@@ -527,10 +853,25 @@
 }
 
 /*=========================================================
+                    SMOOTH ANIMATIONS
+=========================================================*/
+
+.product-card,
+.product-image,
+.product-image img,
+.product-content,
+.product-btn,
+.product-category{
+
+    transition:all .35s ease;
+
+}
+
+/*=========================================================
                     RESPONSIVE
 =========================================================*/
 
-@media(max-width:1200px){
+@media (max-width:1200px){
 
     .products-grid{
 
@@ -540,7 +881,35 @@
 
 }
 
-@media(max-width:768px){
+@media (max-width:992px){
+
+    .products-section{
+
+        padding:100px 0;
+
+    }
+
+    .products-header{
+
+        margin-bottom:60px;
+
+    }
+
+    .products-title{
+
+        font-size:2.5rem;
+
+    }
+
+    .product-image{
+
+        height:240px;
+
+    }
+
+}
+
+@media (max-width:768px){
 
     .products-section{
 
@@ -548,37 +917,17 @@
 
     }
 
-    .products-title{
-
-        font-size:2.2rem;
-
-    }
-
     .products-grid{
 
         grid-template-columns:1fr;
 
-    }
-
-    .product-image{
-
-        height:230px;
+        gap:25px;
 
     }
-
-    .product-content{
-
-        padding:25px;
-
-    }
-
-}
-
-@media(max-width:576px){
 
     .products-title{
 
-        font-size:1.8rem;
+        font-size:2.1rem;
 
     }
 
@@ -588,15 +937,141 @@
 
     }
 
+    .product-content{
+
+        padding:24px;
+
+    }
+
     .product-image{
 
-        height:210px;
+        height:220px;
+
+    }
+
+    .product-image img{
+
+        width:65%;
+
+    }
+
+    .products-button{
+
+        margin-top:50px;
+
+    }
+
+}
+
+@media (max-width:576px){
+
+    .products-section{
+
+        padding:80px 0;
+
+    }
+
+    .products-badge{
+
+        font-size:.82rem;
+
+        padding:8px 18px;
+
+    }
+
+    .products-title{
+
+        font-size:1.8rem;
+
+        line-height:1.3;
+
+    }
+
+    .products-description{
+
+        font-size:.95rem;
+
+    }
+
+    .product-card{
+
+        border-radius:20px;
+
+    }
+
+    .product-image{
+
+        height:200px;
+
+        padding:20px;
+
+    }
+
+    .product-image img{
+
+        width:60%;
+
+        max-height:150px;
+
+    }
+
+    .product-content{
+
+        padding:22px;
 
     }
 
     .product-content h3{
 
         font-size:1.25rem;
+
+    }
+
+    .product-content p{
+
+        font-size:.95rem;
+
+        line-height:1.7;
+
+    }
+
+    .product-btn{
+
+        font-size:.95rem;
+
+    }
+
+    .products-button .btn-primary-custom{
+
+        width:100%;
+
+        max-width:320px;
+
+    }
+
+}
+
+/*=========================================================
+                    LARGE DESKTOP
+=========================================================*/
+
+@media (min-width:1400px){
+
+    .products-grid{
+
+        gap:40px;
+
+    }
+
+    .product-image{
+
+        height:280px;
+
+    }
+
+    .product-image img{
+
+        max-height:200px;
 
     }
 

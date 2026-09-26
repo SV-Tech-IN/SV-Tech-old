@@ -1066,3 +1066,167 @@
     text-decoration:none;
 
 }
+
+/*=========================================================
+                    RESPONSIVE
+=========================================================*/
+
+/* Large Laptop */
+
+@media (max-width:1200px){
+
+    .about-image{
+        min-height:600px;
+    }
+
+    .hero-engineer{
+        max-width:380px;
+    }
+
+    .experience-card{
+        width:240px;
+        right:10px;
+    }
+
+}
+
+
+/* Tablet */
+
+@media (max-width:992px){
+
+    .about-image{
+
+        min-height:550px;
+
+        margin-top:60px;
+    }
+
+    .hero-engineer{
+
+        max-width:340px;
+    }
+
+    .experience-card{
+
+        top:20px;
+        right:0;
+
+        width:230px;
+
+        padding:16px 20px;
+    }
+
+    .experience-icon{
+
+        width:52px;
+        height:52px;
+
+        font-size:20px;
+    }
+
+    .experience-content h4{
+
+        font-size:1rem;
+    }
+
+    .experience-content p{
+
+        font-size:.85rem;
+    }
+
+}
+
+
+/* Mobile */
+
+@media (max-width:768px){
+
+    .about-image{
+
+        min-height:auto;
+
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+
+        gap:25px;
+
+        padding:30px 0;
+    }
+
+    .hero-engineer{
+
+        max-width:260px;
+    }
+
+    .experience-card{
+
+        position:static;
+
+        width:100%;
+        max-width:320px;
+
+        margin:0 auto;
+
+        animation:none;
+    }
+
+    .hero-glow-1{
+
+        width:220px;
+        height:220px;
+    }
+
+    .hero-glow-2{
+
+        width:180px;
+        height:180px;
+    }
+
+}
+
+
+/* Small Mobile */
+
+@media (max-width:576px){
+
+    .about-image{
+
+        padding:20px 0;
+    }
+
+    .hero-engineer{
+
+        max-width:220px;
+    }
+
+    .experience-card{
+
+        max-width:280px;
+
+        padding:15px 18px;
+
+        border-radius:18px;
+    }
+
+    .experience-icon{
+
+        width:48px;
+        height:48px;
+
+        font-size:18px;
+    }
+
+    .experience-content h4{
+
+        font-size:.95rem;
+    }
+
+    .experience-content p{
+
+        font-size:.8rem;
+    }
+
+}
