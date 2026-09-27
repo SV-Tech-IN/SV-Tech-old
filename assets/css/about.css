@@ -1068,233 +1068,165 @@
 }
 
 /*=========================================================
-                ABOUT HERO RESPONSIVE
+                    RESPONSIVE
 =========================================================*/
 
-/* ================== 1200px ================== */
+/* Large Laptop */
 
 @media (max-width:1200px){
 
     .about-image{
-        min-height:560px;
+        min-height:600px;
     }
 
     .hero-engineer{
-        width:360px;
+        max-width:380px;
     }
 
     .experience-card{
         width:240px;
-        right:15px;
-        top:50px;
+        right:10px;
     }
 
 }
 
 
-/* ================== 992px ================== */
+/* Tablet */
 
 @media (max-width:992px){
 
     .about-image{
 
-        position:relative;
+        min-height:550px;
 
-        display:flex;
-        justify-content:center;
-        align-items:center;
-
-        min-height:500px;
-
-        margin-top:40px;
+        margin-top:60px;
     }
 
     .hero-engineer{
 
-        width:320px;
+        max-width:340px;
     }
 
     .experience-card{
 
-        position:absolute;
-
+        top:20px;
         right:0;
-        top:35px;
 
-        width:220px;
+        width:230px;
 
-        padding:18px;
+        padding:16px 20px;
+    }
+
+    .experience-icon{
+
+        width:52px;
+        height:52px;
+
+        font-size:20px;
+    }
+
+    .experience-content h4{
+
+        font-size:1rem;
+    }
+
+    .experience-content p{
+
+        font-size:.85rem;
     }
 
 }
 
 
-/* ================== 768px ================== */
+/* Mobile */
 
 @media (max-width:768px){
 
     .about-image{
 
-        position:relative;
+        min-height:auto;
 
         display:flex;
+        flex-direction:column;
         justify-content:center;
-        align-items:flex-end;
+        align-items:center;
 
-        min-height:380px;
+        gap:25px;
 
-        padding:0;
-
-        margin-top:35px;
+        padding:30px 0;
     }
 
     .hero-engineer{
 
-        width:240px;
-        max-width:100%;
-
-        z-index:2;
+        max-width:260px;
     }
 
     .experience-card{
 
-        position:absolute;
+        position:static;
 
-        right:12px;
-        top:20px;
+        width:100%;
+        max-width:320px;
 
-        width:170px;
+        margin:0 auto;
 
-        padding:14px;
-
-        border-radius:18px;
-
-        z-index:3;
-    }
-
-    .experience-icon{
-
-        width:42px;
-        height:42px;
-
-        font-size:16px;
-    }
-
-    .experience-content h4{
-
-        font-size:.9rem;
-    }
-
-    .experience-content p{
-
-        font-size:.75rem;
+        animation:none;
     }
 
     .hero-glow-1{
+
+        width:220px;
+        height:220px;
+    }
+
+    .hero-glow-2{
 
         width:180px;
         height:180px;
     }
 
-    .hero-glow-2{
-
-        width:140px;
-        height:140px;
-    }
-
 }
 
 
-/* ================== 576px ================== */
+/* Small Mobile */
 
 @media (max-width:576px){
 
     .about-image{
 
-        min-height:320px;
-
-        margin-top:25px;
+        padding:20px 0;
     }
 
     .hero-engineer{
 
-        width:210px;
+        max-width:220px;
     }
 
     .experience-card{
 
-        width:155px;
+        max-width:280px;
 
-        right:8px;
-        top:10px;
+        padding:15px 18px;
 
-        padding:12px;
+        border-radius:18px;
     }
 
     .experience-icon{
 
-        width:36px;
-        height:36px;
+        width:48px;
+        height:48px;
 
-        font-size:14px;
+        font-size:18px;
     }
 
     .experience-content h4{
+
+        font-size:.95rem;
+    }
+
+    .experience-content p{
 
         font-size:.8rem;
-
-        margin-bottom:3px;
-    }
-
-    .experience-content p{
-
-        font-size:.68rem;
-        line-height:1.4;
-    }
-
-}
-
-
-/* ================== 400px ================== */
-
-@media (max-width:400px){
-
-    .about-image{
-
-        min-height:290px;
-    }
-
-    .hero-engineer{
-
-        width:185px;
-    }
-
-    .experience-card{
-
-        width:145px;
-
-        right:5px;
-        top:8px;
-
-        padding:10px;
-    }
-
-    .experience-icon{
-
-        width:32px;
-        height:32px;
-
-        font-size:13px;
-    }
-
-    .experience-content h4{
-
-        font-size:.72rem;
-    }
-
-    .experience-content p{
-
-        font-size:.62rem;
     }
 
 }
